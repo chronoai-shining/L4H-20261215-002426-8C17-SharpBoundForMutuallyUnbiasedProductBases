@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-002426-8C17-SharpBoundForMutuallyUnbiasedProductBases",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "869564e866761f5b0d8280711b6cb54a7802366befb4e2472a13c288e71ebeaf",
+      "source": {
+        "revision": "c59333e64239f2e3a7f1c047f6bc6dea08ec2a47",
+        "path": "README.md",
+        "sha256": "1206cefb55dffa6f69be83278af2113206828a38fd13cbe19908495ab2fa4748",
+        "authors": [
+          "Daniel McNulty",
+          "Stefan Weigert"
+        ],
+        "locator": "Section Six point Seven, page 42, tight-upper-bound question and Theorem Six point Eight, with the attainment range supplied by Section Six point Two.",
+        "prior_credit": "McNulty, Pammer and Weigert proved the bounds for the local dimensions two and three cited in the review. The general upper bound uses Cariello's Schmidt rank inequality. The attaining family uses the tensor construction credited to Klappenecker and Rötteler."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $H=\\bigotimes_{r=1}^{n}\\mathbb C^{d_r}$ have total dimension $D=\\prod_{r=1}^{n}d_r$ and let $m=\\min_{1\\le r\\le n}d_r$. Prove that any family of pairwise mutually unbiased orthonormal product bases in $H$ contains at most $m+1$ bases. When every local dimension $d_r$ is a prime power, give a construction attaining $m+1$ for the specified tensor decomposition and prove that it satisfies the same conditions.",
+          "title": "Cardinality bound for mutually unbiased product bases",
+          "value": "The bound counts bases whose vectors are product states in a fixed tensor decomposition. Local families from prime-power dimensions realize the bound."
+        },
+        "zh": {
+          "statement": "设 $H=\\bigotimes_{r=1}^{n}\\mathbb C^{d_r}$ 的总维数为 $D=\\prod_{r=1}^{n}d_r$，且 $m=\\min_{1\\le r\\le n}d_r$。证明 $H$ 中任意一族两两互无偏的标准正交乘积基至多包含 $m+1$ 组基。若每个局部维数 $d_r$ 都是素数幂，请对给定的张量分解构造达到 $m+1$ 组的基族，并证明该构造满足同样的条件。",
+          "title": "互无偏乘积基的数量上界",
+          "value": "该上界刻画给定张量分解中由乘积态组成的互无偏基族的规模。素数幂维数上的局部基族给出达到上界的构造。"
+        }
+      }
+    }
+  }
 }
