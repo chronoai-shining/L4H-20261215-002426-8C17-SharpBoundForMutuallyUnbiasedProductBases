@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "869564e866761f5b0d8280711b6cb54a7802366befb4e2472a13c288e71ebeaf",
-      "source": {
-        "revision": "c59333e64239f2e3a7f1c047f6bc6dea08ec2a47",
-        "path": "README.md",
-        "sha256": "1206cefb55dffa6f69be83278af2113206828a38fd13cbe19908495ab2fa4748",
-        "authors": [
-          "Daniel McNulty",
-          "Stefan Weigert"
-        ],
-        "locator": "Section Six point Seven, page 42, tight-upper-bound question and Theorem Six point Eight, with the attainment range supplied by Section Six point Two.",
-        "prior_credit": "McNulty, Pammer and Weigert proved the bounds for the local dimensions two and three cited in the review. The general upper bound uses Cariello's Schmidt rank inequality. The attaining family uses the tensor construction credited to Klappenecker and Rötteler."
-      },
       "reading": {
         "en": {
           "statement": "Let $H=\\bigotimes_{r=1}^{n}\\mathbb C^{d_r}$ have total dimension $D=\\prod_{r=1}^{n}d_r$ and let $m=\\min_{1\\le r\\le n}d_r$. Prove that any family of pairwise mutually unbiased orthonormal product bases in $H$ contains at most $m+1$ bases. When every local dimension $d_r$ is a prime power, give a construction attaining $m+1$ for the specified tensor decomposition and prove that it satisfies the same conditions.",
@@ -36,7 +23,44 @@
           "title": "互无偏乘积基的数量上界",
           "value": "该上界刻画给定张量分解中由乘积态组成的互无偏基族的规模。素数幂维数上的局部基族给出达到上界的构造。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n = 2、m = 2 与并列最小因子都受覆盖。dims = (2,2) 因总维数四处于题域外，dims = (2,2,3) 在题域内并达到三组。dims = (2,6) 符合上界前提，局部素数幂条件在该例不成立。",
+        "correspondence": {
+          "conclusion": "对给定分解中每个满足条件的族，组数至多 m + 1。局部维数均为素数幂时，按共同标签张量局部互无偏基可构造 m + 1 组。",
+          "correspondence": "Target 用有限依赖坐标积表示张量空间及每组的向量编号，用单位 Gram 条件表达完整正交归一，用每个向量各自的单位局部因子表达乘积性，用跨组平方重叠表达无偏性。其结论是对任意组数的上界与带局部素数幂前提的存在式。",
+          "definitions": "H 是给定局部复空间的张量积，D 为局部维数的积，m 为其最小值。乘积基的每个向量是单位局部向量的纯张量。两组基的跨组重叠模平方恒为 1/D。素数幂有素数底与正整数指数。 https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=42",
+          "hypotheses": "任取至少两个局部因子，每个局部维数至少二，固定分解的总维数为非素数幂。达到性额外假设每个局部维数是素数幂，允许各因子独立选底素数。最小因子的指标任选并满足逐点最小性。",
+          "reviewer": "site-review-UV7KehNaGyQGKqoSl5AyDy_aykzf3tVpn8zEWECFfVk",
+          "scope": "审核覆盖冻结修订一中 §6.7 未编号问句的上界与指定分解中的达到性。问句的分类部分、同页 Conjecture 6.1 的乘积基结构以及第 78 页 Problem 10.8 的不可延拓性各有独立范围。 https://arxiv.org/pdf/2410.23997v2#page=42 https://arxiv.org/pdf/2410.23997v2#page=78",
+          "source_statement": "Daniel McNulty 与 Stefan Weigert 的《Mutually Unbiased Bases in Composite Dimensions – A Review》arXiv:2410.23997v2 在 PDF 与印刷第 42 页 §6.7 并提穷尽分类与紧上界。冻结题取其中紧上界部分，以 Theorem 6.8、其后的达到性说明、第 39 页 Theorem 6.1 与第 44 页 Corollary 6.5 的秩一特例为坐标。 https://arxiv.org/pdf/2410.23997v2#page=1 https://arxiv.org/pdf/2410.23997v2#page=39 https://arxiv.org/pdf/2410.23997v2#page=42 https://arxiv.org/pdf/2410.23997v2#page=44"
+        },
+        "dependencies": "Target 引用 Mathlib 的有限依赖坐标、复数共轭和平方模、自然数素数及乘方。上界使用给定分解重组及 Schmidt 秩一的上界。达到性使用素数幂空间的局部全组和张量内积公式。 https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=39 https://arxiv.org/pdf/2410.23997v2#page=42 https://arxiv.org/pdf/2410.23997v2#page=43 https://arxiv.org/pdf/2410.23997v2#page=44 https://arxiv.org/pdf/2410.23997v2#page=97",
+        "domains": "n 和 d_r 取自然数。基族以有限自然数 count 编号，每组以 D 个张量坐标编号，坐标取复数，内积平方模与倒数在实数中比较。上界的有限编码也覆盖任意族，因为超界就能选出 m + 2 组。",
+        "evidence": {
+          "audit_sha256": "00425cb4a3472ad89e5bf7e5c3f8fbf8497bf087f50187fa01b2c289699b1c41",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c2c0eed30073d60985a2a6c19edbfd684b32e262398086df4b64b1495d1d3c9b"
+        },
+        "nonvacuity": "dims = (2,3) 给出总维数六且两因子均为素数幂。可把二维的三组与三维四组中的三组逐标签张量，构成三个基，每对异组向量的平方重叠为六分之一。",
+        "preparer": "site-publication-c59333e64239f2e3a7f1c047f6bc6dea08ec2a47",
+        "reviewer": "site-review-UV7KehNaGyQGKqoSl5AyDy_aykzf3tVpn8zEWECFfVk",
+        "source_sha256": "1206cefb55dffa6f69be83278af2113206828a38fd13cbe19908495ab2fa4748",
+        "target_digest": "869564e866761f5b0d8280711b6cb54a7802366befb4e2472a13c288e71ebeaf"
+      },
+      "source": {
+        "authors": [
+          "Daniel McNulty",
+          "Stefan Weigert"
+        ],
+        "locator": "Section Six point Seven, page 42, tight-upper-bound question and Theorem Six point Eight, with the attainment range supplied by Section Six point Two.",
+        "path": "README.md",
+        "prior_credit": "McNulty, Pammer and Weigert proved the bounds for the local dimensions two and three cited in the review. The general upper bound uses Cariello's Schmidt rank inequality. The attaining family uses the tensor construction credited to Klappenecker and Rötteler.",
+        "revision": "c59333e64239f2e3a7f1c047f6bc6dea08ec2a47",
+        "sha256": "1206cefb55dffa6f69be83278af2113206828a38fd13cbe19908495ab2fa4748"
+      },
+      "state": "ready",
+      "target_digest": "869564e866761f5b0d8280711b6cb54a7802366befb4e2472a13c288e71ebeaf"
     }
   }
 }

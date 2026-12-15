@@ -1,0 +1,136 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$H=\\bigotimes_{r=1}^{n}\\mathbb C^{d_r}$",
+      "id": "fixed-tensor-space",
+      "lean_fragment": "((r : Fin n) → Fin (dims r)) → ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$D=\\prod_{r=1}^{n}d_r$",
+      "id": "total-dimension",
+      "lean_fragment": "Finset.univ.prod dims",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n\\ge 2$",
+      "id": "at-least-two-factors",
+      "lean_fragment": "2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every $d_r\\ge 2$",
+      "id": "local-dimensions",
+      "lean_fragment": "(∀ r : Fin n, 2 ≤ dims r) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$m=\\min_{1\\le r\\le n}d_r$",
+      "id": "minimum-dimension",
+      "lean_fragment": "(∀ r : Fin n, dims smallest ≤ dims r) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$D$ is not a prime power",
+      "id": "non-prime-power-total",
+      "lean_fragment": "¬ muProductPrimePower (Finset.univ.prod dims) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "orthonormal basis",
+      "id": "orthonormal-bases",
+      "lean_fragment": "(∀ (b : Fin count) (i j : (r : Fin n) → Fin (dims r)),\n      muProductInner (dims := dims) (bases b i) (bases b j) = (if i = j then (1 : ℂ) else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each of whose vectors is a tensor $\\bigotimes_{r=1}^{n}v_r$ of unit vectors $v_r\\in\\mathbb C^{d_r}$. The local factors may vary independently from vector to vector.",
+      "id": "unit-product-vectors",
+      "lean_fragment": "(∀ (b : Fin count) (i : (r : Fin n) → Fin (dims r)),\n      ∃ factors : (r : Fin n) → Fin (dims r) → ℂ,\n        (∀ r : Fin n, Finset.univ.sum (fun j : Fin (dims r) =>\n          Complex.normSq (factors r j)) = 1) ∧\n        ∀ coordinate : (r : Fin n) → Fin (dims r),\n          bases b i coordinate = Finset.univ.prod (fun r : Fin n => factors r (coordinate r)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two bases are mutually unbiased if $|\\langle x,y\\rangle|^2=1/D$ for every vector $x$ of the first basis and every vector $y$ of the second.",
+      "id": "pairwise-unbiasedness",
+      "lean_fragment": "(∀ (b c : Fin count), b ≠ c → ∀ (i j : (r : Fin n) → Fin (dims r)),\n      Complex.normSq (muProductInner (dims := dims) (bases b i) (bases c j)) =\n        (1 : ℝ) / ((Finset.univ.prod dims : ℕ) : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that any family of pairwise mutually unbiased orthonormal product bases in $H$ contains at most $m+1$ bases.",
+      "id": "universal-upper-bound",
+      "lean_fragment": "(∀ count : ℕ, muProductHasBases dims count → count ≤ dims smallest + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When every local dimension $d_r$ is a prime power, give a construction attaining $m+1$ for the specified tensor decomposition and prove that it satisfies the same conditions.",
+      "id": "attainment-for-prime-power-factors",
+      "lean_fragment": "((∀ r : Fin n, muProductPrimePower (dims r)) →\n      muProductHasBases dims (dims smallest + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c59333e64239f2e3a7f1c047f6bc6dea08ec2a47",
+  "reading": {
+    "en": {
+      "contribution": "The target bounds the size of every mutually unbiased product basis family for the specified decomposition. When each local dimension is a prime power, selecting the same number of local bases in every factor and tensoring them by label attains the bound. The construction gives a witness for the existence conclusion in Lean.",
+      "credit": "Daniel McNulty and Stefan Weigert formulate the bound in their review. McNulty, B. Pammer and Weigert established the cases with smallest local dimension two or three, and D. Cariello proved the general bound through a Schmidt rank estimate. The review credits A. Klappenecker and M. Rötteler for the tensor construction, which uses complete local families in prime power dimensions as constructed by W. K. Wootters and B. D. Fields.",
+      "motivation": "Product bases provide a way to build mutually unbiased bases from smaller systems. The review asks how many such bases can coexist for a fixed tensor decomposition.",
+      "statement": "Let $H=\\bigotimes_{r=1}^{n}\\mathbb C^{d_r}$ have total dimension $D=\\prod_{r=1}^{n}d_r$ and let $m=\\min_{1\\le r\\le n}d_r$. Prove that any family of pairwise mutually unbiased orthonormal product bases in $H$ contains at most $m+1$ bases. When every local dimension $d_r$ is a prime power, give a construction attaining $m+1$ for the specified tensor decomposition and prove that it satisfies the same conditions.",
+      "title": "Cardinality bound for mutually unbiased product bases"
+    },
+    "zh": {
+      "contribution": "目标命题约束给定张量分解中任意互无偏乘积基族的组数。当每个局部维数都是素数幂时，在所有因子中选取同样多的组，按共同标签张量即可达到上界。该构造为 Lean 的存在性结论给出见证。",
+      "credit": "Daniel McNulty 与 Stefan Weigert 在综述中陈述此上界。McNulty、B. Pammer 与 Weigert 证明了最小局部维数为二或三的情形，D. Cariello 用施密特秩估计证明一般上界。综述将张量积构造归于 A. Klappenecker 与 M. Rötteler，其中使用的素数幂维数局部全组已有 W. K. Wootters 与 B. D. Fields 的构造。",
+      "motivation": "乘积基可以用较小系统的局部基构造互无偏基。综述追问在给定张量分解中，能有多少组乘积基同时满足两两互无偏。",
+      "statement": "设 $H=\\bigotimes_{r=1}^{n}\\mathbb C^{d_r}$ 的总维数为 $D=\\prod_{r=1}^{n}d_r$，且 $m=\\min_{1\\le r\\le n}d_r$。证明 $H$ 中任意一族两两互无偏的标准正交乘积基至多包含 $m+1$ 组基。若每个局部维数 $d_r$ 都是素数幂，请对给定的张量分解构造达到 $m+1$ 组的基族，并证明该构造满足同样的条件。",
+      "title": "互无偏乘积基的数量上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-002426-8C17-SharpBoundForMutuallyUnbiasedProductBases",
+  "review_scope": {
+    "boundary_cases": "n = 2、m = 2 与并列最小因子都受覆盖。dims = (2,2) 因总维数四处于题域外，dims = (2,2,3) 在题域内并达到三组。dims = (2,6) 符合上界前提，局部素数幂条件在该例不成立。",
+    "correspondence": {
+      "conclusion": "对给定分解中每个满足条件的族，组数至多 m + 1。局部维数均为素数幂时，按共同标签张量局部互无偏基可构造 m + 1 组。",
+      "correspondence": "Target 用有限依赖坐标积表示张量空间及每组的向量编号，用单位 Gram 条件表达完整正交归一，用每个向量各自的单位局部因子表达乘积性，用跨组平方重叠表达无偏性。其结论是对任意组数的上界与带局部素数幂前提的存在式。",
+      "definitions": "H 是给定局部复空间的张量积，D 为局部维数的积，m 为其最小值。乘积基的每个向量是单位局部向量的纯张量。两组基的跨组重叠模平方恒为 1/D。素数幂有素数底与正整数指数。 https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=42",
+      "hypotheses": "任取至少两个局部因子，每个局部维数至少二，固定分解的总维数为非素数幂。达到性额外假设每个局部维数是素数幂，允许各因子独立选底素数。最小因子的指标任选并满足逐点最小性。",
+      "reviewer": "site-review-UV7KehNaGyQGKqoSl5AyDy_aykzf3tVpn8zEWECFfVk",
+      "scope": "审核覆盖冻结修订一中 §6.7 未编号问句的上界与指定分解中的达到性。问句的分类部分、同页 Conjecture 6.1 的乘积基结构以及第 78 页 Problem 10.8 的不可延拓性各有独立范围。 https://arxiv.org/pdf/2410.23997v2#page=42 https://arxiv.org/pdf/2410.23997v2#page=78",
+      "source_statement": "Daniel McNulty 与 Stefan Weigert 的《Mutually Unbiased Bases in Composite Dimensions – A Review》arXiv:2410.23997v2 在 PDF 与印刷第 42 页 §6.7 并提穷尽分类与紧上界。冻结题取其中紧上界部分，以 Theorem 6.8、其后的达到性说明、第 39 页 Theorem 6.1 与第 44 页 Corollary 6.5 的秩一特例为坐标。 https://arxiv.org/pdf/2410.23997v2#page=1 https://arxiv.org/pdf/2410.23997v2#page=39 https://arxiv.org/pdf/2410.23997v2#page=42 https://arxiv.org/pdf/2410.23997v2#page=44"
+    },
+    "dependencies": "Target 引用 Mathlib 的有限依赖坐标、复数共轭和平方模、自然数素数及乘方。上界使用给定分解重组及 Schmidt 秩一的上界。达到性使用素数幂空间的局部全组和张量内积公式。 https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=39 https://arxiv.org/pdf/2410.23997v2#page=42 https://arxiv.org/pdf/2410.23997v2#page=43 https://arxiv.org/pdf/2410.23997v2#page=44 https://arxiv.org/pdf/2410.23997v2#page=97",
+    "domains": "n 和 d_r 取自然数。基族以有限自然数 count 编号，每组以 D 个张量坐标编号，坐标取复数，内积平方模与倒数在实数中比较。上界的有限编码也覆盖任意族，因为超界就能选出 m + 2 组。",
+    "nonvacuity": "dims = (2,3) 给出总维数六且两因子均为素数幂。可把二维的三组与三维四组中的三组逐标签张量，构成三个基，每对异组向量的平方重叠为六分之一。",
+    "preparer": "site-publication-c59333e64239f2e3a7f1c047f6bc6dea08ec2a47",
+    "reviewer": "site-review-UV7KehNaGyQGKqoSl5AyDy_aykzf3tVpn8zEWECFfVk",
+    "source_sha256": "1206cefb55dffa6f69be83278af2113206828a38fd13cbe19908495ab2fa4748",
+    "target_digest": "869564e866761f5b0d8280711b6cb54a7802366befb4e2472a13c288e71ebeaf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel McNulty",
+      "Stefan Weigert"
+    ],
+    "locator": "Section Six point Seven, page 42, tight-upper-bound question and Theorem Six point Eight, with the attainment range supplied by Section Six point Two.",
+    "path": "README.md",
+    "prior_credit": "McNulty, Pammer and Weigert proved the bounds for the local dimensions two and three cited in the review. The general upper bound uses Cariello's Schmidt rank inequality. The attaining family uses the tensor construction credited to Klappenecker and Rötteler.",
+    "revision": "c59333e64239f2e3a7f1c047f6bc6dea08ec2a47",
+    "sha256": "1206cefb55dffa6f69be83278af2113206828a38fd13cbe19908495ab2fa4748"
+  },
+  "source_digest": "1206cefb55dffa6f69be83278af2113206828a38fd13cbe19908495ab2fa4748",
+  "sources": {
+    "README.md": {
+      "sha256": "1206cefb55dffa6f69be83278af2113206828a38fd13cbe19908495ab2fa4748"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef muProductPrimePower (dimension : ℕ) : Prop :=\n  ∃ (prime exponent : ℕ), Nat.Prime prime ∧ 1 ≤ exponent ∧ dimension = prime ^ exponent\n\ndef muProductInner {n : ℕ} {dims : Fin n → ℕ}\n    (left right : ((r : Fin n) → Fin (dims r)) → ℂ) : ℂ :=\n  Finset.univ.sum (fun coordinate => star (left coordinate) * right coordinate)\n\ndef muProductHasBases {n : ℕ} (dims : Fin n → ℕ) (count : ℕ) : Prop :=\n  ∃ bases : Fin count → ((r : Fin n) → Fin (dims r)) →\n      ((r : Fin n) → Fin (dims r)) → ℂ,\n    (∀ (b : Fin count) (i j : (r : Fin n) → Fin (dims r)),\n      muProductInner (dims := dims) (bases b i) (bases b j) = (if i = j then (1 : ℂ) else 0)) ∧\n    (∀ (b : Fin count) (i : (r : Fin n) → Fin (dims r)),\n      ∃ factors : (r : Fin n) → Fin (dims r) → ℂ,\n        (∀ r : Fin n, Finset.univ.sum (fun j : Fin (dims r) =>\n          Complex.normSq (factors r j)) = 1) ∧\n        ∀ coordinate : (r : Fin n) → Fin (dims r),\n          bases b i coordinate = Finset.univ.prod (fun r : Fin n => factors r (coordinate r))) ∧\n    (∀ (b c : Fin count), b ≠ c → ∀ (i j : (r : Fin n) → Fin (dims r)),\n      Complex.normSq (muProductInner (dims := dims) (bases b i) (bases c j)) =\n        (1 : ℝ) / ((Finset.univ.prod dims : ℕ) : ℝ))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (dims : Fin n → ℕ) (smallest : Fin n),\n    2 ≤ n →\n    (∀ r : Fin n, 2 ≤ dims r) →\n    (∀ r : Fin n, dims smallest ≤ dims r) →\n    ¬ muProductPrimePower (Finset.univ.prod dims) →\n    (∀ count : ℕ, muProductHasBases dims count → count ≤ dims smallest + 1) ∧\n    ((∀ r : Fin n, muProductPrimePower (dims r)) →\n      muProductHasBases dims (dims smallest + 1))\n",
+    "state": "preparing",
+    "target_digest": "869564e866761f5b0d8280711b6cb54a7802366befb4e2472a13c288e71ebeaf"
+  },
+  "target_id": "proposition"
+}
